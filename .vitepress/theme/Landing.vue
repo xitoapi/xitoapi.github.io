@@ -8,6 +8,7 @@ const { isDark } = useData()
 const github = 'https://github.com/xitoapi/xitoapi'
 const docs = withBase('/xitoapi.html')
 const libraries = 'https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#running-on-another-machine'
+const codonDocs = 'https://docs.exaloop.io/language/overview#differences-with-python'
 
 const examples = { routes: 'Routes', depends: 'Depends', responses: 'Responses' }
 const example = ref('routes')
@@ -18,7 +19,7 @@ const comparison = [
   ['Server', 'You add one, such as Uvicorn', 'Built in'],
   ['Runs on', 'Python', 'Its own native binary'],
   ['Start it', 'uvicorn app:app', 'build/app'],
-  ['Python packages', 'Any package', 'None. Only packages made for Xito'],
+  ['Python packages', 'Any package', 'Packages that Codon can compile'],
 ]
 </script>
 
@@ -112,7 +113,12 @@ const comparison = [
             <dl>
               <div v-for="row in comparison" :key="row[0]">
                 <dt>{{ row[0] }}</dt>
-                <dd :class="{ command: row[0] === 'Start it' }">{{ row[i + 1] }}</dd>
+                <dd :class="{ command: row[0] === 'Start it' }">
+                  <template v-if="row[0] === 'Python packages' && name === 'XitoAPI'">
+                    Packages that <a :href="codonDocs">Codon</a> can compile
+                  </template>
+                  <template v-else>{{ row[i + 1] }}</template>
+                </dd>
               </div>
             </dl>
           </div>
