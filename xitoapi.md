@@ -78,7 +78,7 @@ Import these from `xitoapi`, never from `fastapi`, `pydantic` or `xito`. Anythin
 
 ## Rules for compiled apps
 
-Codon compiles the app, so [its rules](https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#moving-from-starlette) apply to your own code, and only packages that Codon can compile work (most PyPI packages do not compile). In XitoAPI apps, also note:
+Codon compiles the app, so [its rules](https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#moving-from-starlette) apply to your own code. Packages that [Codon supports](https://docs.exaloop.io/codon/general/differences/) compile directly into the binary; for other CPython packages, Codon also supports [Python interoperability](https://docs.exaloop.io/codon/interoperability/python/) through `from python import` when a CPython shared library is available at run time. In XitoAPI apps, also note:
 
 - A dict with mixed values needs `JSON`: `{"id": JSON(1), "name": JSON("Ada")}`. A model is usually better.
 - `model_dump()` returns `JSON` values, so convert them before use: `int(d["n"]) + 1`.
