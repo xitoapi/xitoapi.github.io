@@ -4,7 +4,7 @@ import { ref } from 'vue'
 const lines = [
   'git clone https://github.com/xitoapi/xitoapi.git',
   'cd xitoapi',
-  'uv sync --extra dev',
+  'uv sync',
 ]
 const label = ref('Copy')
 

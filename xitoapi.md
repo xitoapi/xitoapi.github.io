@@ -1,94 +1,51 @@
-# Writing an app with FastAPI's API
+---
+title: Introduction
+description: XitoAPI gives you FastAPI's typed routes, models, and Depends, compiled to a native binary with Codon and Xito.
+---
 
-XitoAPI reads and checks requests from the types you declare, as FastAPI does.
+# Introduction
 
-## Install
+XitoAPI is an async web framework with the API of [FastAPI](https://fastapi.tiangolo.com/), compiled to a native binary with [Codon](https://docs.exaloop.io/). It builds on [Xito](https://github.com/fastapi-startkit/xito), an async HTTP framework with Starlette's API and its own built-in HTTP/1.1 server.
 
-XitoAPI and the version of Xito it needs are not on PyPI yet, so `pip install` does not work. For now, use a clone, with [uv](https://docs.astral.sh/uv/) and Python 3.11 or later:
+You write typed routes, models, and dependencies in Python syntax, and `xito build` compiles the app into a standalone native binary that needs no Python runtime or ASGI server.
 
-```bash
-git clone https://github.com/xitoapi/xitoapi.git
-cd xitoapi
-uv sync --extra dev
-```
+## How the Stack Fits Together
 
-Once both are released, `pip install "xitoapi[dev]"` will replace this, and the commands below will work without `uv run`.
+The ecosystem has three focused packages:
 
-## Write and run an app
+- **[XitoAPI](https://github.com/xitoapi/xitoapi)** — Typed routes, `BaseModel` validation, `Depends`, response projection, and `HTTPException`, matching the behavior of FastAPI 0.170.2 for its supported features.
+- **[Xito](https://github.com/fastapi-startkit/xito)** — The lower-level async framework and built-in HTTP/1.1 server with Starlette 1.11.2's API (`Route`, `Request`, `Response`, `BaseHTTPMiddleware`) and the `xito` build CLI.
+- **[xitosql](https://github.com/xitoapi/xitosql)** — A compiled-only, non-blocking MySQL driver built on Codon and MySQL's `libmysqlclient` C API.
 
-Save this as `app.py` in the clone:
+None of these packages are published on PyPI yet. Install them from their Git repositories with [uv](https://docs.astral.sh/uv/) as shown in [Installation](/docs/installation).
 
-```python
-from typing import Annotated
+## Building and Running an App
 
-from xitoapi import BaseModel, Depends, HTTPException, XitoAPI
-
-app = XitoAPI()
-
-class UserBase(BaseModel):
-    name: str
-
-class UserIn(UserBase):
-    password: str
-
-def page_size(size: int = 20) -> int:
-    if size > 100:
-        raise HTTPException(400, "Too many")
-    return size
-
-@app.post("/users", status_code=201)
-async def create_user(user: UserIn) -> UserBase:
-    return user    # the answer has no password
-
-@app.get("/shops/{shop_id}")
-async def read_shop(shop_id: int, size: Annotated[int, Depends(page_size)]) -> list[int]:
-    return [shop_id, size]
-
-app.run(port=8000)
-```
-
-During development, run it on Python. It is then served by FastAPI and Uvicorn, and reloads after each edit:
+When you run `uv run xito build app.py`, the `xito` CLI invokes XitoAPI's build plugin, rewrites your routes and models into Codon-compatible source, and compiles the result with Codon into `build/app`. Use `xito check` for a faster non-release compile check while editing:
 
 ```bash
-uv run python app.py
+uv run xito check app.py      # fast compile check without writing a binary
+uv run xito build app.py      # compile a native binary at build/app
+build/app                     # run the compiled server
 ```
 
-For release, compile it. The binary needs no Python:
+## What Is Supported Today
 
-```bash
-uv run xito check app.py    # reports what would stop a build
-uv run xito build app.py
-build/app
-```
+XitoAPI covers the core API needed for typed JSON services:
 
-An app that runs on Python may still fail to build, so run `xito check` before you push, and test the binary too. [examples/shop.py](https://github.com/xitoapi/xitoapi/blob/main/examples/shop.py) is a longer example.
+- Route decorators `@app.get`, `@app.post`, `@app.put`, `@app.patch`, and `@app.delete` with `response_model` and `status_code` on `def` and `async def` handlers
+- Path and query parameters typed as `str`, `int`, `float`, `bool`, `Optional`, and `Query` (with defaults and `alias`), including list query parameters
+- One JSON request body per route: a `BaseModel`, `List`, or `Dict` with typed elements
+- `BaseModel` with inheritance, nesting, defaults, methods, and `model_dump()`
+- `Depends` with top-level functions and classes, `use_cache=False`, and `Annotated`
+- `HTTPException`, `Request`, `Response`, `JSONResponse`, `PlainTextResponse`, `HTMLResponse`, `RedirectResponse`, and `@app.on_event("startup")`
 
-## Features
+Import these from `xitoapi`, never from `fastapi`, `pydantic`, `starlette`, `uvicorn`, or `xito`.
 
-What it has, with the behaviour of FastAPI 0.170.2:
+## Scope and Current Limits
 
-- `@app.get`, `post`, `put`, `patch` and `delete`, with `response_model` and `status_code`, on `def` and `async def`
-- path and query parameters of type `str`, `int`, `float` and `bool`, `Optional`, and `Query` with a default and `alias`
-- one JSON body: a model, or a `List` or `Dict` with types
-- `BaseModel` with inheritance, nesting, defaults, methods and `model_dump()`
-- `Depends` with functions and classes, `use_cache=False`, and `Annotated`
-- `HTTPException`, `Request`, the response classes, and `@app.on_event("startup")`
+XitoAPI is in active development and focuses on a clean, predictable subset of FastAPI that compiles to native code. Features not implemented yet — such as `yield` dependencies, `Field`, `Header`, `APIRouter`, `lifespan`, middleware on `XitoAPI`, WebSockets, streaming, and OpenAPI/Swagger UI pages — are rejected at build time with a clear error rather than silently ignored.
 
-Import these from `xitoapi`, never from `fastapi`, `pydantic` or `xito`. Anything else, such as `yield` in a dependency, `Field`, `Header`, `APIRouter`, `lifespan`, middleware or the docs pages, is not available yet, and the build stops with an error rather than ignoring it.
+Codon compiles the app, so [its rules](/docs/codon-rules) apply to your own code. Packages that [Codon supports](https://docs.exaloop.io/language/overview#differences-with-python) compile directly into the binary; for other CPython packages, Codon also supports [Python interoperability](https://docs.exaloop.io/integrations/python/python-from-codon/) through `from python import` when a CPython shared library is available at run time.
 
-## Rules for compiled apps
-
-Codon compiles the app, so [its rules](https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#moving-from-starlette) apply to your own code. Packages that [Codon supports](https://docs.exaloop.io/language/overview#differences-with-python) compile directly into the binary; for other CPython packages, Codon also supports [Python interoperability](https://docs.exaloop.io/integrations/python/python-from-codon/) through `from python import` when a CPython shared library is available at run time. In XitoAPI apps, also note:
-
-- A dict with mixed values needs `JSON`: `{"id": JSON(1), "name": JSON("Ada")}`. A model is usually better.
-- `model_dump()` returns `JSON` values, so convert them before use: `int(d["n"]) + 1`.
-- Write `Optional[int] = None`, not `int = None`, and `Dict[str, int]`, not `dict`.
-- Compiled models do not inherit from each other. Passing a `UserIn` to a function that takes a `UserBase` does not compile, but returning one from a handler, as above, does.
-- An async function or handler that returns both a value and `None` needs the return type `Optional[...]`, and must be a handler or dependency. Nothing else can call it then.
-- An object's fields that `__init__` sets to more than a parameter or plain value need a declaration, for example `rows: List[int]`.
-- A `def` handler that waits stops every connection. FastAPI runs it in a thread.
-- Whole numbers must fit in 64 bits. Larger ones in a request are answered with a 422, or a 400 inside JSON. Your own arithmetic wraps around silently.
-- Models belong in `.py` files. Names outside ASCII work in strings, such as `alias="é"`, but not as identifiers.
-
-Use `xito build`, not `codon build`, which fails for these apps: without the changes that `xito build` makes, `create_user` could answer with the password.
-
+See [Installation](/docs/installation) to set up your environment, or jump to [Quick Start](/docs/quick-start) to build your first app.
