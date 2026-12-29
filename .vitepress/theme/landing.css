@@ -75,65 +75,9 @@
   font-weight: 700;
 }
 
-/* Header */
-.landing > header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-}
-.landing > header .wrap {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 66px;
-}
-.landing .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 23px;
-  letter-spacing: -0.05em;
-}
-.landing .logo img {
-  border-radius: 7px;
-  box-shadow: 2px 2px 0 var(--shadow);
-}
-.landing .logo i,
 .landing .wordmark i {
-  margin-left: -8px;
   color: var(--orange);
   font-style: normal;
-}
-.landing .wordmark i {
-  margin: 0;
-}
-.landing > header nav {
-  display: flex;
-  gap: 28px;
-  margin-right: auto;
-  font-weight: 600;
-  font-size: 15px;
-}
-.landing .icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  font-size: 20px;
-}
-.landing .icon span {
-  width: 20px;
-  height: 20px;
-}
-.landing .theme {
-  margin-left: -12px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--card);
-  box-shadow: 3px 3px 0 var(--shadow);
 }
 
 /* Hero */
@@ -529,18 +473,6 @@
   }
 }
 @media (max-width: 640px) {
-  .landing > header .wrap {
-    gap: 12px;
-  }
-  .landing > header nav {
-    gap: 14px;
-  }
-  .landing > header nav a[href^='#'] {
-    display: none;
-  }
-  .landing .theme {
-    margin-left: 0;
-  }
   .landing .badge {
     top: -92px;
     width: 104px;
@@ -558,10 +490,6 @@
   }
 }
 @media (max-width: 380px) {
-  .landing > header nav {
-    visibility: hidden;
-    width: 0;
-  }
   .landing .status {
     font-size: 12px;
   }

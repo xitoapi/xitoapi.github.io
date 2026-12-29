@@ -1,5 +1,6 @@
 ---
-layout: false
+layout: home
+markdownStyles: false
 title: XitoAPI
 titleTemplate: FastAPI's API, compiled to a native binary
 description: Write your app with FastAPI's API, and compile it to a native binary with its own HTTP server.
