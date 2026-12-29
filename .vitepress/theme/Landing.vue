@@ -95,8 +95,8 @@ const comparison = [
 
       <section id="benchmark" class="wrap">
         <div class="heading">
-          <h2>XitoAPI and FastAPI, <em>measured.</em></h2>
-          <p>The same app.py on both, so the difference is the framework and its server.</p>
+          <h2>XitoAPI, Laravel Rust and FastAPI, <em>measured.</em></h2>
+          <p>The same Chirper MySQL JSON API on all three, measured across two Linode machines.</p>
         </div>
         <Benchmark />
       </section>

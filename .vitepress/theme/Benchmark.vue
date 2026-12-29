@@ -1,24 +1,28 @@
 <script setup>
 import { computed, ref } from 'vue'
-// null until XitoAPI has been measured. The README describes the format.
 import results from './benchmark.json'
 
-const tests = { small: 'Small JSON', parameters: 'Parameters', echo: '1 KB echo' }
-const cores = ref(results && Object.keys(results.requests).at(-1))
-const test = ref('small')
+const workers = ref(results && Object.keys(results.requests).at(0))
 
-const coresLabel = (n) => (n === '1' ? 'One core' : `${n} cores`)
-const format = (n) => n.toLocaleString('en-US')
+const workersLabel = (n) => (n === '1' ? '1 worker' : `${n} workers`)
+const format = (n) => Math.round(n).toLocaleString('en-US')
 
 const bars = computed(() => {
-  const values = results.requests[cores.value][test.value]
+  const values = results.requests[workers.value]
   const top = Math.max(...Object.values(values)) * 1.05
   return Object.entries(values)
     .sort((a, b) => b[1] - a[1])
     .map(([name, value], i) => ({ name, value, at: (value / top) * 100, below: i % 2 === 1 }))
 })
-const own = computed(() => bars.value.find((bar) => bar.name === 'XitoAPI'))
-const best = computed(() => bars.value.find((bar) => bar.name !== 'XitoAPI'))
+const own = computed(() => bars.value.find((bar) => bar.name.startsWith('XitoAPI')))
+const others = computed(() => bars.value.filter((bar) => bar !== own.value))
+const summaryText = computed(() => {
+  const parts = others.value
+    .slice()
+    .reverse()
+    .map((bar) => `${(own.value.value / bar.value).toFixed(1)}× ${bar.name}`)
+  return `${own.value.name} serves ${parts.join(' and ')} requests per second.`
+})
 </script>
 
 <template>
@@ -27,14 +31,9 @@ const best = computed(() => bars.value.find((bar) => bar.name !== 'XitoAPI'))
   </p>
   <template v-else>
     <div class="choices">
-      <div role="group" aria-label="Cores">
-        <button v-for="(_, n) in results.requests" :key="n" type="button" :aria-pressed="cores === n" @click="cores = n">
-          {{ coresLabel(n) }}
-        </button>
-      </div>
-      <div role="group" aria-label="Test">
-        <button v-for="(label, id) in tests" :key="id" type="button" :aria-pressed="test === id" @click="test = id">
-          {{ label }}
+      <div role="group" aria-label="Workers">
+        <button v-for="(_, n) in results.requests" :key="n" type="button" :aria-pressed="workers === n" @click="workers = n">
+          {{ workersLabel(n) }}
         </button>
       </div>
     </div>
@@ -52,7 +51,7 @@ const best = computed(() => bars.value.find((bar) => bar.name !== 'XitoAPI'))
         </li>
       </ul>
       <p class="summary">
-        XitoAPI serves {{ (own.value / best.value).toFixed(1) }} times the requests of {{ best.name }}.
+        {{ summaryText }}
       </p>
     </div>
     <div class="details">
@@ -68,7 +67,7 @@ const best = computed(() => bars.value.find((bar) => bar.name !== 'XitoAPI'))
                 <th scope="row">{{ row.name }}</th>
                 <td>{{ row.p99Ms }} ms</td>
                 <td>{{ row.memoryMb }} MB</td>
-                <td>{{ row.buildSeconds ? `${row.buildSeconds} s` : 'No build step' }}</td>
+                <td>{{ typeof row.buildSeconds === 'number' ? `${row.buildSeconds} s` : (row.buildSeconds ?? 'No build step') }}</td>
               </tr>
             </tbody>
           </table>
@@ -77,7 +76,7 @@ const best = computed(() => bars.value.find((bar) => bar.name !== 'XitoAPI'))
       </div>
       <div>
         <h3>How to read this</h3>
-        <p>These handlers do almost no work. In a real app, your own code and database take most of the time, so the gap is smaller.</p>
+        <p>{{ results.workload }}</p>
         <p>{{ results.measured }}</p>
         <a :href="results.method">See the method and raw data</a>
       </div>
