@@ -1,11 +1,14 @@
 import { defineConfig } from 'vitepress'
 
+const trimmedBase = (process.env.BASE_PATH || '').trim().replace(/^\/+|\/+$/g, '')
+const base = trimmedBase ? `/${trimmedBase}/` : '/'
+
 export default defineConfig({
+  base,
   title: 'Xito',
   description: "An async web framework, and FastAPI's API, compiled to a native binary",
-  // For people who work on Xito, not for its users.
   srcExclude: ['README.md'],
-  head: [['link', { rel: 'icon', href: '/logo.svg' }]],
+  head: [['link', { rel: 'icon', href: `${base}logo.svg` }]],
   themeConfig: {
     nav: [{ text: 'Guide', link: '/xitoapi' }],
     sidebar: [
