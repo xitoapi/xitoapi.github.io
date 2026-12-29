@@ -7,15 +7,27 @@ export default defineConfig({
   base,
   title: 'XitoAPI',
   description: "FastAPI's API, compiled to a native binary with Codon",
+  lastUpdated: true,
   srcExclude: ['README.md'],
-  head: [['link', { rel: 'icon', href: `${base}logo.svg` }]],
-  themeConfig: {
-    nav: [
-      { text: 'Guide', link: '/xitoapi' },
-      { text: 'Database', link: '/docs/database/xitosql' },
-      { text: 'Xito Core', link: '/docs/xito/' },
-      { text: 'Deployment', link: '/docs/deployment' },
+  markdown: {
+    config(md) {
+      md.renderer.rules.table_open = () => '<div class="table-wrap" tabindex="0"><table>\n'
+      md.renderer.rules.table_close = () => '</table></div>\n'
+    },
+  },
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
+      },
     ],
+  ],
+  themeConfig: {
     sidebar: [
       {
         text: 'Getting Started',

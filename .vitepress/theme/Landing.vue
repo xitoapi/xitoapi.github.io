@@ -1,10 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { withBase } from 'vitepress'
 import Benchmark from './Benchmark.vue'
 import CopyCommand from './CopyCommand.vue'
 
-const { isDark } = useData()
 const github = 'https://github.com/xitoapi/xitoapi'
 const docs = withBase('/xitoapi.html')
 const libraries = 'https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#running-on-another-machine'
@@ -25,21 +24,6 @@ const comparison = [
 
 <template>
   <div class="landing">
-    <header>
-      <div class="wrap">
-        <a class="logo" :href="withBase('/')"><img :src="withBase('/logo.svg')" alt="" width="30" height="30" />xitoapi<i>.</i></a>
-        <nav aria-label="Main">
-          <a :href="docs">Documentation</a>
-          <a href="#benchmark">Benchmark</a>
-          <a href="#compare">Compare</a>
-        </nav>
-        <a class="icon" :href="github" aria-label="GitHub"><span class="vpi-social-github" /></a>
-        <button class="icon theme" type="button" aria-label="Dark mode" :aria-pressed="isDark" @click="isDark = !isDark">
-          <span :class="isDark ? 'vpi-sun' : 'vpi-moon'" />
-        </button>
-      </div>
-    </header>
-
     <main>
       <section class="hero">
         <div class="wrap">
