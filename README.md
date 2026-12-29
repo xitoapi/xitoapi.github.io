@@ -14,7 +14,6 @@ XitoAPI is an async web framework with the API of [FastAPI](https://fastapi.tian
 ## Official Documentation
 
 - [Writing an app with FastAPI's API](xitoapi.md)
-- [Plan of XitoAPI v1](plans/2026-12-29-xitoapi.md)
 - [Benchmark method and raw results](https://github.com/xitoapi/xitoapi-benchmark)
 
 ## Contributing
