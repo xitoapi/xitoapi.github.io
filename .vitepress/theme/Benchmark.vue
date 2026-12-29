@@ -67,7 +67,7 @@ const summaryText = computed(() => {
                 <th scope="row">{{ row.name }}</th>
                 <td>{{ row.p99Ms }} ms</td>
                 <td>{{ row.memoryMb }} MB</td>
-                <td>{{ row.buildSeconds ? `${row.buildSeconds} s` : 'No build step' }}</td>
+                <td>{{ typeof row.buildSeconds === 'number' ? `${row.buildSeconds} s` : (row.buildSeconds ?? 'No build step') }}</td>
               </tr>
             </tbody>
           </table>

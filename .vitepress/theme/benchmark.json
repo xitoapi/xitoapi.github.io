@@ -1,7 +1,7 @@
 {
-  "measured": "Measured 29 December 2026 on two Linode g6-standard-2 instances (AMD EPYC 7642, 2 vCPU, 4 GB RAM, Ubuntu 24.04) in us-east over a private VLAN, with MySQL 8.4.13 over TLS, XitoAPI 0.1.0 + xitosql 0.1.0, Laravel Rust 0.1.0 (rustc 1.99.1), and FastAPI 0.170.2 + SQLModel 0.0.57 on Uvicorn 0.58.0 (Python 3.12.3, uvloop).",
+  "measured": "Measured 29 December 2026 on two Linode g6-standard-2 instances (AMD EPYC 7642, 2 vCPU, 4 GB RAM, Ubuntu 24.04) in us-east over a private VLAN: one machine ran MySQL 8.4.13 (Docker host network) and one app at a time while the second machine ran k6. Sharing the 2-vCPU app host with MySQL caps 2-worker scaling for the faster servers. Versions: XitoAPI 0.1.0 + xitosql 0.1.0, Laravel Rust 0.1.0 (rustc 1.99.1), and FastAPI 0.170.2 + SQLModel 0.0.57 on Uvicorn 0.58.0 (Python 3.12.3, uvloop).",
   "method": "https://github.com/xitoapi/xitoapi-benchmark",
-  "workload": "Chirper MySQL JSON API (50% paginated feed, 20% next page, 10% previous page, 20% chirp detail; 10 authors, 200 chirps; 60 VUs, 3 rounds of 15 s, 20 total DB connections, 0 errors).",
+  "workload": "Chirper MySQL JSON API over plain HTTP (no gzip or HTTP TLS termination), with autocommit reads (zero per-request ROLLBACKs) and MySQL TLS enabled on all three servers: 50% paginated feed, 20% next page, 10% previous page, 20% chirp detail; 10 authors, 200 chirps; 60 VUs, 3 rounds of 15 s, 20 total DB connections, 0 errors.",
   "requests": {
     "1": {
       "XitoAPI + xitosql": 2192.5,
@@ -15,7 +15,7 @@
     }
   },
   "details": {
-    "note": "Steady-state p99 latency at 50 req/s (1 worker, 3 x 15 s); RSS memory sampled under 60-VU load (1 worker); XitoAPI build time is the median of 3 runs on 2 vCPUs (Laravel Rust clean release build took 421 s).",
+    "note": "Steady-state p99 latency at 50 req/s (1 worker, 3 x 15 s); RSS memory sampled under 60-VU load (1 worker); XitoAPI build time is the median of 3 runs on 2 vCPUs.",
     "rows": [
       {
         "name": "XitoAPI + xitosql",
@@ -27,7 +27,7 @@
         "name": "Laravel Rust",
         "p99Ms": 4.94,
         "memoryMb": 28.6,
-        "buildSeconds": 421
+        "buildSeconds": "Not measured"
       },
       {
         "name": "FastAPI + SQLModel",

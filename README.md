@@ -29,4 +29,4 @@ The benchmark section reads `.vitepress/theme/benchmark.json`. While that file i
 | `workload` | A short description of the benchmark workload and traffic mix |
 | `requests` | Requests per second, as `requests[workers][server]`. `workers` is a count such as `"1"` or `"2"`, and one server starts with `XitoAPI` |
 | `details.note` | The conditions of the table, such as the steady-state request rate |
-| `details.rows` | A list of `name`, `p99Ms`, `memoryMb` and `buildSeconds`, which is `null` without a build step |
+| `details.rows` | A list of `name`, `p99Ms`, `memoryMb` and `buildSeconds` (a number in seconds, a string such as `"Not measured"`, or `null` without a build step) |
