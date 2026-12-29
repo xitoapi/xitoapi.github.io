@@ -17,7 +17,7 @@ The ecosystem has three focused packages:
 - **[Xito](https://github.com/fastapi-startkit/xito)** — The lower-level async framework and built-in HTTP/1.1 server with Starlette 1.11.2's API (`Route`, `Request`, `Response`, `BaseHTTPMiddleware`) and the `xito` build CLI.
 - **[xitosql](https://github.com/xitoapi/xitosql)** — A compiled-only, non-blocking MySQL driver built on Codon and MySQL's `libmysqlclient` C API.
 
-XitoAPI and Xito are published on PyPI (`pip install xitoapi` or `pip install xito`). `xitosql` is not on PyPI yet and is installed from its Git repository — see [Installation](/docs/installation).
+All three packages are published on PyPI (`pip install xitoapi`, `pip install xito`, and `pip install xitosql`) — see [Installation](/docs/installation).
 
 ## Building and Running an App
 

@@ -46,10 +46,10 @@ See [Xito Core](/docs/xito/) for how to write and build Xito apps.
 
 ## Installing xitosql
 
-`xitosql` is not published on PyPI yet. If your compiled app connects to MySQL, install `xitosql` from its Git repository and install MySQL's `libmysqlclient` 8.0 or later on your machine:
+If your compiled app connects to MySQL, install `xitosql` from PyPI and install MySQL's `libmysqlclient` 8.0 or later on your machine:
 
 ```bash
-pip install "git+https://github.com/xitoapi/xitosql.git"
+pip install xitosql
 ```
 
 ```bash
