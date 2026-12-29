@@ -78,7 +78,7 @@ Import these from `xitoapi`, never from `fastapi`, `pydantic` or `xito`. Anythin
 
 ## Rules for compiled apps
 
-Codon compiles the app, so [its rules](https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#moving-from-starlette) apply to your own code, and Python packages will not work. In XitoAPI apps, also note:
+Codon compiles the app, so [its rules](https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#moving-from-starlette) apply to your own code, and only packages that Codon can compile work (most PyPI packages do not compile). In XitoAPI apps, also note:
 
 - A dict with mixed values needs `JSON`: `{"id": JSON(1), "name": JSON("Ada")}`. A model is usually better.
 - `model_dump()` returns `JSON` values, so convert them before use: `int(d["n"]) + 1`.

@@ -18,7 +18,7 @@ const comparison = [
   ['Server', 'You add one, such as Uvicorn', 'Built in'],
   ['Runs on', 'Python', 'Its own native binary'],
   ['Start it', 'uvicorn app:app', 'build/app'],
-  ['Python packages', 'Any package', 'None. Only packages made for Xito'],
+  ['Python packages', 'Any package', 'Only packages that Codon can compile'],
 ]
 </script>
 
