@@ -11,7 +11,7 @@ Use Xito directly when you want lightweight Starlette-style routing and middlewa
 
 ## Creating a Xito App
 
-Xito is not published on PyPI yet. Install it from its Git repository (`https://github.com/fastapi-startkit/xito`) with `uv`, then save this app as `app.py`:
+Install `xito` from PyPI with `pip install xito`, then save this app as `app.py`:
 
 ```python
 # app.py
@@ -48,7 +48,7 @@ app.run(host="127.0.0.1", port=8000)
 Compile and start it:
 
 ```bash
-uv run xito build app.py
+xito build app.py
 build/app
 ```
 

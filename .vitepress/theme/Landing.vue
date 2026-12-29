@@ -113,9 +113,9 @@ const comparison = [
       <section id="install" class="install">
         <div class="wrap">
           <h2>Compile your app. <em>Keep your routes.</em></h2>
-          <p class="lead">Needs <a href="https://docs.astral.sh/uv/">uv</a>. Save your app.py in the clone, and put <code>uv run</code> before the <code>xito</code> command.</p>
+          <p class="lead">Install from PyPI, save your <code>app.py</code>, and compile it with <code>xito build</code>.</p>
           <CopyCommand />
-          <p>XitoAPI is in development and isn't on PyPI yet.</p>
+          <p>The first build downloads Codon automatically. Start the compiled binary with <code>build/app</code>.</p>
           <div class="buttons">
             <a class="button" :href="github">Follow on GitHub</a>
             <a class="button" :href="docs">Read the XitoAPI docs</a>
