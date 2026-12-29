@@ -1,1 +1,40 @@
-null
+{
+  "measured": "Measured 29 December 2026 on two Linode g6-standard-2 instances (AMD EPYC 7642, 2 vCPU, 4 GB RAM, Ubuntu 24.04) in us-east over a private VLAN, with MySQL 8.4.13 over TLS, XitoAPI 0.1.0 + xitosql 0.1.0, Laravel Rust 0.1.0 (rustc 1.99.1), and FastAPI 0.170.2 + SQLModel 0.0.57 on Uvicorn 0.58.0 (Python 3.12.3, uvloop).",
+  "method": "https://github.com/xitoapi/xitoapi-benchmark",
+  "workload": "Chirper MySQL JSON API (50% paginated feed, 20% next page, 10% previous page, 20% chirp detail; 10 authors, 200 chirps; 60 VUs, 3 rounds of 15 s, 20 total DB connections, 0 errors).",
+  "requests": {
+    "1": {
+      "XitoAPI + xitosql": 2192.5,
+      "Laravel Rust": 1596.6,
+      "FastAPI + SQLModel": 223.6
+    },
+    "2": {
+      "XitoAPI + xitosql": 2437.9,
+      "Laravel Rust": 1714.2,
+      "FastAPI + SQLModel": 406.3
+    }
+  },
+  "details": {
+    "note": "Steady-state p99 latency at 50 req/s (1 worker, 3 x 15 s); RSS memory sampled under 60-VU load (1 worker); XitoAPI build time is the median of 3 runs on 2 vCPUs (Laravel Rust clean release build took 421 s).",
+    "rows": [
+      {
+        "name": "XitoAPI + xitosql",
+        "p99Ms": 11.72,
+        "memoryMb": 46.9,
+        "buildSeconds": 30.02
+      },
+      {
+        "name": "Laravel Rust",
+        "p99Ms": 4.94,
+        "memoryMb": 28.6,
+        "buildSeconds": 421
+      },
+      {
+        "name": "FastAPI + SQLModel",
+        "p99Ms": 25.53,
+        "memoryMb": 85.6,
+        "buildSeconds": null
+      }
+    ]
+  }
+}
