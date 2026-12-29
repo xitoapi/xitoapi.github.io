@@ -5,6 +5,7 @@ export default defineConfig({
   description: "An async web framework, and FastAPI's API, compiled to a native binary",
   // For people who work on Xito, not for its users.
   srcExclude: ['README.md', 'plans/**'],
+  head: [['link', { rel: 'icon', href: '/logo.svg' }]],
   themeConfig: {
     nav: [{ text: 'Guide', link: '/xitoapi' }],
     sidebar: [
