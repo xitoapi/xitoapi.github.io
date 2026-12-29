@@ -9,7 +9,7 @@
 
 ## Introduction
 
-XitoAPI is an async web framework with the API of [FastAPI](https://fastapi.tiangolo.com/), built on [Xito](https://github.com/fastapi-startkit/xito) and compiled to a native binary with [Codon](https://docs.exaloop.io/). The same `app.py` runs on FastAPI and Uvicorn during development and compiles to a native binary with its own HTTP/1.1 server for release. This repository contains the [VitePress](https://vitepress.dev) documentation site and landing page for XitoAPI.
+XitoAPI is an async web framework with the API of [FastAPI](https://fastapi.tiangolo.com/), built on [Xito](https://github.com/fastapi-startkit/xito) and compiled to a native binary with [Codon](https://docs.exaloop.io/). Your `app.py` compiles with `xito build` to a native binary with its own HTTP/1.1 server. This repository contains the [VitePress](https://vitepress.dev) documentation site and landing page for XitoAPI.
 
 ## Official Documentation
 
