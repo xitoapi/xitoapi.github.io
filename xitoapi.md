@@ -63,6 +63,8 @@ build/app
 
 An app that runs on Python may still fail to build, so run `xito check` before you push, and test the binary too. [examples/shop.py](https://github.com/xitoapi/xitoapi/blob/main/examples/shop.py) is a longer example.
 
+## Features
+
 What it has, with the behaviour of FastAPI 0.170.2:
 
 - `@app.get`, `post`, `put`, `patch` and `delete`, with `response_model` and `status_code`, on `def` and `async def`
@@ -73,6 +75,8 @@ What it has, with the behaviour of FastAPI 0.170.2:
 - `HTTPException`, `Request`, the response classes, and `@app.on_event("startup")`
 
 Import these from `xitoapi`, never from `fastapi`, `pydantic` or `xito`. Anything else, such as `yield` in a dependency, `Field`, `Header`, `APIRouter`, `lifespan`, middleware or the docs pages, is not available yet, and the build stops with an error rather than ignoring it.
+
+## Rules for compiled apps
 
 Codon compiles the app, so [its rules](https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#moving-from-starlette) apply to your own code, and Python packages will not work. In XitoAPI apps, also note:
 
