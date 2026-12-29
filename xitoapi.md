@@ -1,6 +1,22 @@
 # Writing an app with FastAPI's API
 
-XitoAPI reads and checks requests from the types you declare, as FastAPI does. Save this as `app.py`:
+XitoAPI reads and checks requests from the types you declare, as FastAPI does.
+
+## Install
+
+XitoAPI and the version of Xito it needs are not on PyPI yet, so `pip install` does not work. For now, use a clone, with [uv](https://docs.astral.sh/uv/) and Python 3.11 or later:
+
+```bash
+git clone https://github.com/xitoapi/xitoapi.git
+cd xitoapi
+uv sync --extra dev
+```
+
+Once both are released, `pip install "xitoapi[dev]"` will replace this, and the commands below will work without `uv run`.
+
+## Write and run an app
+
+Save this as `app.py` in the clone:
 
 ```python
 from typing import Annotated
@@ -34,15 +50,14 @@ app.run(port=8000)
 During development, run it on Python. It is then served by FastAPI and Uvicorn, and reloads after each edit:
 
 ```bash
-pip install "xitoapi[dev]"
-python app.py
+uv run python app.py
 ```
 
 For release, compile it. The binary needs no Python:
 
 ```bash
-xito check app.py    # reports what would stop a build
-xito build app.py
+uv run xito check app.py    # reports what would stop a build
+uv run xito build app.py
 build/app
 ```
 
