@@ -5,14 +5,13 @@
 <p align="center">
     <a href="https://vitepress.dev"><img src="https://img.shields.io/badge/docs-VitePress-646cff.svg" alt="VitePress"></a>
     <a href="https://github.com/xitoapi/xitoapi"><img src="https://img.shields.io/badge/status-in%20development-orange.svg" alt="In Development"></a>
-    <a href="https://github.com/xitoapi/xitoapi/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a>
 </p>
 
 ## Introduction
 
 XitoAPI is an async web framework with the API of [FastAPI](https://fastapi.tiangolo.com/), built on [Xito](https://github.com/fastapi-startkit/xito) and compiled to a native binary with [Codon](https://docs.exaloop.io/). The same `app.py` runs on FastAPI and Uvicorn during development and compiles to a native binary with its own HTTP/1.1 server for release. This repository contains the [VitePress](https://vitepress.dev) documentation site and landing page for XitoAPI.
 
-In our two-machine Chirper MySQL 8.4 benchmark on Linode (`g6-standard-2`, 2 vCPU / 4 GB RAM, Ubuntu 24.04), XitoAPI with [xitosql](https://github.com/xitoapi/xitosql) served 2,192.5 requests per second on 1 worker and 2,437.9 on 2 workers — 9.8× and 6.0× FastAPI with SQLModel (223.6 and 406.3 req/s), and 1.4× Laravel Rust (1,596.6 and 1,714.2 req/s). See [xitoapi-benchmark](https://github.com/xitoapi/xitoapi-benchmark) for the method, hardware limits, and raw data.
+In our two-machine Chirper MySQL 8.4 benchmark on Linode (`g6-standard-2`, 2 vCPU / 4 GB RAM, Ubuntu 24.04 — app and MySQL on one server, `k6` on the other, 60 VUs, 3×15s), XitoAPI with [xitosql](https://github.com/xitoapi/xitosql) reached a median peak throughput of 2,192.5 requests per second on 1 worker and 2,437.9 on 2 workers — 9.8× and 6.0× FastAPI with SQLModel (223.6 and 406.3 req/s), and 1.4× Laravel Rust (1,596.6 and 1,714.2 req/s) in max throughput (Laravel Rust had lower p99 latency at 50 req/s and used less memory). See [xitoapi-benchmark](https://github.com/xitoapi/xitoapi-benchmark) for the method, hardware limits, and raw data.
 
 ## Official Documentation
 
