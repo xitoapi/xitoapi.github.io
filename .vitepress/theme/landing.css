@@ -418,6 +418,10 @@
   line-height: 1.4;
   letter-spacing: -0.03em;
 }
+.landing dd a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .landing dd.command {
   font: 700 18px/1.55 var(--mono);
   letter-spacing: 0;

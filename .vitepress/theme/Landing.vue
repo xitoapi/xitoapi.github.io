@@ -8,7 +8,7 @@ const { isDark } = useData()
 const github = 'https://github.com/xitoapi/xitoapi'
 const docs = withBase('/xitoapi.html')
 const libraries = 'https://github.com/fastapi-startkit/xito/blob/main/SETUP.md#running-on-another-machine'
-const codonDocs = 'https://docs.exaloop.io/codon/general/differences/'
+const codonDocs = 'https://docs.exaloop.io/language/overview#differences-with-python'
 
 const examples = { routes: 'Routes', depends: 'Depends', responses: 'Responses' }
 const example = ref('routes')
