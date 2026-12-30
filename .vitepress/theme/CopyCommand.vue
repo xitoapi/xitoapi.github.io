@@ -2,9 +2,9 @@
 import { ref } from 'vue'
 
 const lines = [
-  'uv init',
+  'uv init my-api',
+  'cd my-api',
   'uv add xitoapi',
-  'uv run xito build app.py',
 ]
 const label = ref('Copy')
 
