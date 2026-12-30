@@ -81,6 +81,26 @@ const summaryText = computed(() => {
         <a :href="results.method">See the method and raw data</a>
       </div>
     </div>
+    <div v-if="results.buildTimes" class="build-times">
+      <h3>{{ results.buildTimes.title }}</h3>
+      <div class="scroll" tabindex="0">
+        <table>
+          <thead>
+            <tr><th>App</th><th>Clean release build (median)</th><th>Clean range</th><th>One-line rebuild (median)</th><th>Rebuild range</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in results.buildTimes.rows" :key="row.name">
+              <th scope="row">{{ row.name }}</th>
+              <td>{{ row.cleanSeconds }} s</td>
+              <td>{{ row.cleanRange }}</td>
+              <td>{{ row.rebuildSeconds }} s</td>
+              <td>{{ row.rebuildRange }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">{{ results.buildTimes.note }}</p>
+    </div>
   </template>
 </template>
 
@@ -184,6 +204,9 @@ li.own {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 40px 56px;
   margin-top: 62px;
+}
+.build-times {
+  margin-top: 48px;
 }
 h3 {
   margin-bottom: 16px;
