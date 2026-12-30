@@ -39,7 +39,7 @@
   },
   "buildTimes": {
     "title": "Build times (Apple M3 Pro)",
-    "note": "Measured locally on Apple M3 Pro (11 cores, 18 GB RAM, macOS 26.2) — separate from the Linode runtime benchmarks above. Median of 3 runs per stack with dependencies pre-fetched (uv sync + cached Codon 0.20.9 for XitoAPI; cargo fetch + --offline for Laravel Rust). Clean builds remove build artifacts before release compile (rm -rf build && xito build app.py; cargo clean && cargo build --release --offline with lto = \"thin\", codegen-units = 1). Rebuilds change one pagination line in the chirps handler. Tool versions: rustc 1.99.1, Codon 0.20.9, Python 3.15.2, xitoapi 0.1.0, xito 0.1.0, xitosql 0.1.0, laravel-rust 0.1.0. Background desktop processes were present (load averages recorded in the raw JSON).",
+    "note": "Measured locally on Apple M3 Pro (11 cores, 18 GB RAM, macOS 26.2) — separate from the Linode runtime benchmarks above. Median of 3 runs per stack with dependencies pre-fetched (uv sync + cached Codon 0.20.9 for XitoAPI; cargo fetch + --offline for Laravel Rust). Clean builds remove build artifacts before release compile (rm -rf build && xito build app.py; cargo clean && cargo build --release --offline with lto = \"thin\", codegen-units = 1). Rebuilds change one pagination line in the chirps handler. Tool versions: rustc 1.99.1, Codon 0.20.9, Python 3.15.2, xitoapi 0.1.0, xito 0.1.0, xitosql 0.1.0, laravel-rust 0.1.0. Background desktop processes were running: load averages were 8–35 on 11 cores, so these timings are noisy (per-run load averages are in the raw JSON).",
     "rows": [
       {
         "name": "XitoAPI + xitosql",

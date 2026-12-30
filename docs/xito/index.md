@@ -11,7 +11,15 @@ Use Xito directly when you want lightweight Starlette-style routing and middlewa
 
 ## Creating a Xito App
 
-Xito is not published on PyPI yet. Install it from its Git repository (`https://github.com/fastapi-startkit/xito`) with `uv`, then save this app as `app.py`:
+Create a project with [uv](https://docs.astral.sh/uv/) and add `xito` from PyPI:
+
+```bash
+uv init my-xito-app
+cd my-xito-app
+uv add xito
+```
+
+Then save this app as `app.py`:
 
 ```python
 # app.py

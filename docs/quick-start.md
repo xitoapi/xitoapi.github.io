@@ -9,7 +9,15 @@ This walkthrough builds a small shop API, compiles it into a native binary with 
 
 ## Creating Your First App
 
-Inside your cloned `xitoapi` directory (after running `uv sync`), save the following code as `app.py`:
+Create a project with [uv](https://docs.astral.sh/uv/) and add XitoAPI:
+
+```bash
+uv init my-api
+cd my-api
+uv add xitoapi
+```
+
+In the `my-api` directory, save the following code as `app.py`:
 
 ```python
 # app.py

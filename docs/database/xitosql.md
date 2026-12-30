@@ -9,20 +9,16 @@ description: Connect compiled Xito and XitoAPI apps to MySQL with xitosql, a non
 
 ## Installation
 
-`xitosql` is not published on PyPI yet. Add it from its Git repository in `pyproject.toml`:
+Create a project and add `xitoapi` and `xitosql` from PyPI:
 
-```toml
-# pyproject.toml
-[project]
-name = "my-api"
-version = "0.1.0"
-requires-python = ">=3.11"
-dependencies = ["xitoapi", "xitosql"]
-
-[tool.uv.sources]
-xitoapi = { git = "https://github.com/xitoapi/xitoapi" }
-xitosql = { git = "https://github.com/xitoapi/xitosql" }
+```bash
+uv init my-api
+cd my-api
+uv add xitoapi
+uv add xitosql
 ```
+
+For an app that uses Xito without XitoAPI, run `uv add xito xitosql` instead.
 
 `xito build` discovers `xitosql` automatically through its `xito.packages` entry point.
 

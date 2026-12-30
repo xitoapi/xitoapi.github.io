@@ -60,7 +60,7 @@ const summaryText = computed(() => {
         <div class="scroll" tabindex="0">
           <table>
             <thead>
-              <tr><th>Server</th><th>p99 latency</th><th>Memory in use</th><th>Build time</th></tr>
+              <tr><th>Server</th><th>p99 latency</th><th>Memory in use</th><th>Build time (Linode)</th></tr>
             </thead>
             <tbody>
               <tr v-for="row in results.details.rows" :key="row.name">

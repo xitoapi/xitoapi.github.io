@@ -56,7 +56,7 @@ const comparison = [
               </button>
             </div>
             <div v-for="(_, id) in examples" v-show="example === id" :key="id" class="source"><slot :name="id" /></div>
-            <p class="run"><i>$</i> xito build app.py &amp;&amp; build/app</p>
+            <p class="run"><i>$</i> uv run xito build app.py &amp;&amp; build/app</p>
           </div>
         </div>
       </section>
@@ -113,9 +113,9 @@ const comparison = [
       <section id="install" class="install">
         <div class="wrap">
           <h2>Compile your app. <em>Keep your routes.</em></h2>
-          <p class="lead">Needs <a href="https://docs.astral.sh/uv/">uv</a>. Save your app.py in the clone, and put <code>uv run</code> before the <code>xito</code> command.</p>
+          <p class="lead">Needs <a href="https://docs.astral.sh/uv/">uv</a>. Create a project, add XitoAPI from PyPI, save your <code>app.py</code>, and compile it.</p>
           <CopyCommand />
-          <p>XitoAPI is in development and isn't on PyPI yet.</p>
+          <p>The first build downloads Codon automatically. Start the compiled binary with <code>build/app</code>.</p>
           <div class="buttons">
             <a class="button" :href="github">Follow on GitHub</a>
             <a class="button" :href="docs">Read the XitoAPI docs</a>
