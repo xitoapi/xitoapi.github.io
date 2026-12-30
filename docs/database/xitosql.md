@@ -9,22 +9,16 @@ description: Connect compiled Xito and XitoAPI apps to MySQL with xitosql, a non
 
 ## Installation
 
-Install `xitoapi` and `xitosql` from PyPI (or `pip install xitosql` alone for Xito apps):
+Create a project and add `xitoapi` and `xitosql` from PyPI:
 
 ```bash
-pip install xitoapi xitosql
+uv init my-api
+cd my-api
+uv add xitoapi
+uv add xitosql
 ```
 
-Or declare both in `pyproject.toml`:
-
-```toml
-# pyproject.toml
-[project]
-name = "my-api"
-version = "0.1.0"
-requires-python = ">=3.11"
-dependencies = ["xitoapi", "xitosql"]
-```
+For an app that uses Xito without XitoAPI, run `uv add xito xitosql` instead.
 
 `xito build` discovers `xitosql` automatically through its `xito.packages` entry point.
 
@@ -49,8 +43,8 @@ If `libmysqlclient` is installed in a non-standard directory, set `XITOSQL_LIBRA
 `xitosql` is compiled-only and cannot be imported in CPython. Check, compile, and run your app with `xito`:
 
 ```bash
-xito check app.py
-xito build app.py
+uv run xito check app.py
+uv run xito build app.py
 build/app
 ```
 

@@ -9,7 +9,15 @@ This walkthrough builds a small shop API, compiles it into a native binary with 
 
 ## Creating Your First App
 
-In your project directory (with your virtual environment activated after running `pip install xitoapi`), save the following code as `app.py`:
+Create a project with [uv](https://docs.astral.sh/uv/) and add XitoAPI:
+
+```bash
+uv init my-api
+cd my-api
+uv add xitoapi
+```
+
+In the `my-api` directory, save the following code as `app.py`:
 
 ```python
 # app.py
@@ -92,13 +100,13 @@ Notice two details that keep the code clean for Codon:
 Run `xito check` for a fast non-release compile check while editing:
 
 ```bash
-xito check app.py
+uv run xito check app.py
 ```
 
 Then build the release binary and start it:
 
 ```bash
-xito build app.py
+uv run xito build app.py
 build/app
 ```
 
@@ -190,6 +198,6 @@ def current_user(token: Annotated[str, Depends(require_token)]) -> UserIn:
 CurrentUser = Annotated[UserIn, Depends(current_user)]
 ```
 
-Then import them from `app.py` and build with `xito build app.py`. XitoAPI's build plugin discovers and rewrites every local `.py` module imported by your entry file.
+Then import them from `app.py` and build with `uv run xito build app.py`. XitoAPI's build plugin discovers and rewrites every local `.py` module imported by your entry file.
 
 Continue to [Routing & Parameters](/docs/basics/routing) to explore path parameters, query aliases, and request handling.

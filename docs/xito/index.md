@@ -11,7 +11,15 @@ Use Xito directly when you want lightweight Starlette-style routing and middlewa
 
 ## Creating a Xito App
 
-Install `xito` from PyPI with `pip install xito`, then save this app as `app.py`:
+Create a project with [uv](https://docs.astral.sh/uv/) and add `xito` from PyPI:
+
+```bash
+uv init my-xito-app
+cd my-xito-app
+uv add xito
+```
+
+Then save this app as `app.py`:
 
 ```python
 # app.py
@@ -48,7 +56,7 @@ app.run(host="127.0.0.1", port=8000)
 Compile and start it:
 
 ```bash
-xito build app.py
+uv run xito build app.py
 build/app
 ```
 

@@ -86,7 +86,7 @@ app.run(port=8000)
 <template #terminal>
 
 ```bash
-$ xito build app.py
+$ uv run xito build app.py
 $ build/app
 
 # in another terminal

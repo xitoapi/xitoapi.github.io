@@ -5,7 +5,7 @@ description: Scale across CPU cores with multiple workers, ship Codon runtime li
 
 # Deployment & Scaling
 
-Compiling your app with `xito build app.py` produces a native binary in `build/app` with its own HTTP/1.1 server. No Python interpreter or ASGI server is needed on the target machine.
+Compiling your app with `uv run xito build app.py` produces a native binary in `build/app` with its own HTTP/1.1 server. No Python interpreter or ASGI server is needed on the target machine.
 
 ## Scaling Across CPU Cores
 
