@@ -15,25 +15,22 @@
     }
   },
   "details": {
-    "note": "Steady-state p99 latency at 50 req/s (1 worker, 3 x 15 s); RSS memory sampled under 60-VU load (1 worker); XitoAPI build time is the median of 3 runs on 2 vCPUs.",
+    "note": "Steady-state p99 latency at 50 req/s (1 worker, 3 x 15 s); RSS memory sampled under 60-VU load (1 worker).",
     "rows": [
       {
         "name": "XitoAPI + xitosql",
         "p99Ms": 11.72,
-        "memoryMb": 46.9,
-        "buildSeconds": 30.02
+        "memoryMb": 46.9
       },
       {
         "name": "Laravel Rust",
         "p99Ms": 4.94,
-        "memoryMb": 28.6,
-        "buildSeconds": "Not measured"
+        "memoryMb": 28.6
       },
       {
         "name": "FastAPI + SQLModel",
         "p99Ms": 25.53,
-        "memoryMb": 85.6,
-        "buildSeconds": null
+        "memoryMb": 85.6
       }
     ]
   },

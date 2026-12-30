@@ -56,18 +56,17 @@ const summaryText = computed(() => {
     </div>
     <div class="details">
       <div>
-        <h3>Latency, memory and build time</h3>
+        <h3>Latency and memory</h3>
         <div class="scroll" tabindex="0">
           <table>
             <thead>
-              <tr><th>Server</th><th>p99 latency</th><th>Memory in use</th><th>Build time (Linode)</th></tr>
+              <tr><th>Server</th><th>p99 latency</th><th>Memory in use</th></tr>
             </thead>
             <tbody>
               <tr v-for="row in results.details.rows" :key="row.name">
                 <th scope="row">{{ row.name }}</th>
                 <td>{{ row.p99Ms }} ms</td>
                 <td>{{ row.memoryMb }} MB</td>
-                <td>{{ typeof row.buildSeconds === 'number' ? `${row.buildSeconds} s` : (row.buildSeconds ?? 'No build step') }}</td>
               </tr>
             </tbody>
           </table>
